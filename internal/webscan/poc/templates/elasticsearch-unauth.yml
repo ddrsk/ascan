@@ -1,0 +1,12 @@
+name: elasticsearch-unauth
+level: default-check
+severity: high
+category: unauth
+products:
+  - elasticsearch
+rules:
+  - method: GET
+    path: /
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"You Know, for Search")

@@ -1,0 +1,10 @@
+name: druid-monitor-unauth
+level: default-check
+severity: high
+category: unauth
+rules:
+  - method: GET
+    path: /druid/index.html
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.body.bcontains(b"Druid Stat Index")

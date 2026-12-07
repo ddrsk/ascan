@@ -1,0 +1,12 @@
+name: nacos-auth-users
+level: default-check
+severity: high
+category: unauth
+products:
+  - nacos
+rules:
+  - method: GET
+    path: /nacos/v1/auth/users?pageNo=1&pageSize=9
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"username") && response.body.bcontains(b"password")

@@ -1,0 +1,13 @@
+name: git-config-exposure
+id: git-config-exposure
+level: safe-detect
+severity: medium
+category: info-leak
+rules:
+  - method: GET
+    path: /.git/config
+    expression: response.status == 200 && response.body.bcontains(b"[core]") && response.body.bcontains(b"repositoryformatversion")
+detail:
+  author: Acl0
+  links:
+    - https://git-scm.com/docs/git-config

@@ -1,0 +1,10 @@
+name: docker-registry-unauth
+level: default-check
+severity: medium
+category: unauth
+rules:
+  - method: GET
+    path: /v2/
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json")

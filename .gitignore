@@ -1,0 +1,30 @@
+# 构建产物
+*.exe
+!/ascan.exe
+/dist/
+*.test
+
+# 运行时数据（SQLite 与结果文件）
+*.db
+*.db-shm
+*.db-wal
+update_state.json
+
+# 扫描目标与结果（含真实内网资产信息，不入库）
+ips.txt
+result.txt
+result.txt.*
+result.txt.realtime.tmp
+result.xlsx
+full.txt
+full.xlsx
+
+# 本地工具与 IDE
+.serena/cache/
+.serena/project.local.yml
+.freebuff/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

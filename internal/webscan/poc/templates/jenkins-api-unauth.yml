@@ -1,0 +1,12 @@
+name: jenkins-api-unauth
+level: default-check
+severity: medium
+category: unauth
+products:
+  - jenkins
+rules:
+  - method: GET
+    path: /api/json
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && (response.body.bcontains(b"hudson") || response.body.bcontains(b"jenkins"))

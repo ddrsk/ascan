@@ -1,0 +1,37 @@
+id: swagger-ui-unauth
+info:
+  name: Swagger UI Unauthorized Access
+  author: ascan
+  severity: medium
+  tags: swagger,unauth,api-doc
+level: default-check
+rules:
+  r0:
+    request:
+      method: GET
+      path: /swagger-ui.html
+      follow_redirects: false
+    expression: |
+      response.status == 200 && (response.body.bcontains(b"Swagger UI") || response.body.bcontains(b"swagger-ui"))
+  r1:
+    request:
+      method: GET
+      path: /swagger/index.html
+      follow_redirects: false
+    expression: |
+      response.status == 200 && (response.body.bcontains(b"Swagger UI") || response.body.bcontains(b"swagger-ui"))
+  r2:
+    request:
+      method: GET
+      path: /v2/api-docs
+      follow_redirects: false
+    expression: |
+      response.status == 200 && (response.content_type.contains("application/json") || response.content_type.contains("application/octet-stream")) && (response.body.bcontains(b"swagger") || response.body.bcontains(b"openapi") || response.body.bcontains(b"info"))
+  r3:
+    request:
+      method: GET
+      path: /swagger-resources
+      follow_redirects: false
+    expression: |
+      response.status == 200 && response.body.bcontains(b"swagger")
+expression: r0() || r1() || r2() || r3()

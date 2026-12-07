@@ -1,0 +1,12 @@
+name: spring-actuator-env
+level: default-check
+severity: high
+category: info-leak
+products:
+  - spring
+rules:
+  - method: GET
+    path: /actuator/env
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"propertySources")

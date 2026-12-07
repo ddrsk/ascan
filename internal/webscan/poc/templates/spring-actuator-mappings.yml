@@ -1,0 +1,23 @@
+id: spring-actuator-mappings
+info:
+  name: Spring Boot Actuator Mappings Exposure
+  author: ascan
+  severity: medium
+  tags: spring,actuator,info-leak
+level: deep-check
+rules:
+  r0:
+    request:
+      method: GET
+      path: /actuator
+      follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"_links")
+  r1:
+    request:
+      method: GET
+      path: /actuator/mappings
+      follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && (response.body.bcontains(b"dispatcherServlet") || response.body.bcontains(b"requestMappingConditions"))
+expression: r0() || r1()

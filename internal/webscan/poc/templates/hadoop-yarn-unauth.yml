@@ -1,0 +1,10 @@
+name: hadoop-yarn-unauth
+level: default-check
+severity: medium
+category: info-leak
+rules:
+  - method: GET
+    path: /ws/v1/cluster/info
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"clusterInfo")

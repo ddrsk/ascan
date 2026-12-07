@@ -1,0 +1,10 @@
+name: kubernetes-api-unauth
+level: default-check
+severity: high
+category: unauth
+rules:
+  - method: GET
+    path: /api/v1/namespaces
+    follow_redirects: false
+    expression: |
+      response.status == 200 && response.content_type.contains("application/json") && response.body.bcontains(b"kind") && response.body.bcontains(b"namespaces")
