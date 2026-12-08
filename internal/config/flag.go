@@ -43,8 +43,14 @@ func Banner() {
 		fmt.Printf("%s │\n", strings.Repeat(" ", maxLen-utf8.RuneCountInString(l)))
 	}
 	fmt.Println("└" + strings.Repeat("─", maxLen+2) + "┘")
-	color.New(color.FgHiGreen).Printf("      ASCAN v%s\n", version)
-	color.New(color.FgHiGreen).Println("      Author: acl0")
+	metadata := []string{
+		fmt.Sprintf("ASCAN v%s  |  Author: Acl0", version),
+		"GitHub: https://github.com/ddrsk/ascan",
+	}
+	for _, line := range metadata {
+		padding := max(0, (maxLen+4-utf8.RuneCountInString(line))/2)
+		color.New(color.FgHiGreen).Printf("%s%s\n", strings.Repeat(" ", padding), line)
+	}
 	fmt.Println()
 	fmt.Println("常用参数:")
 	fmt.Println("  -target, -h <目标>        目标 IP / CIDR / 范围，多个目标用逗号分隔")
